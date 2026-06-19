@@ -1,0 +1,90 @@
+﻿@model IEnumerable<CrudNet7MVC.Models.Contacto>
+
+@{
+    ViewData["Title"] = "⚙️ Agenda Steelpunk - Contactos ⚙️";
+}
+
+<div class="container mt-4">
+    <!-- Mensaje de éxito/notificación -->
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-cogs"></i> @TempData["Mensaje"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Encabezado -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>
+                <i class="fas fa-industry"></i> Agenda Industrial
+            </h1>
+            <p class="text-muted">Sistema de gestión de contactos | Modo Steelpunk</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-action="Create" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus-circle"></i> Nuevo Contacto
+            </a>
+        </div>
+    </div>
+
+    <!-- Tabla de contactos -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-database"></i> Base de Datos de Contactos
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-user"></i> @Html.DisplayNameFor(model => model.Nombre)</th>
+                            <th><i class="fas fa-phone"></i> @Html.DisplayNameFor(model => model.TelefonoFijo)</th>
+                            <th><i class="fas fa-mobile-alt"></i> @Html.DisplayNameFor(model => model.TelefonoMovil)</th>
+                            <th><i class="fas fa-envelope"></i> @Html.DisplayNameFor(model => model.Correo)</th>
+                            <th><i class="fas fa-calendar"></i> @Html.DisplayNameFor(model => model.FechaCreacion)</th>
+                            <th><i class="fas fa-tools"></i> Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center">
+                                    <i class="fas fa-robot"></i> No hay contactos registrados en el sistema
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td><strong>@Html.DisplayFor(modelItem => item.Nombre)</strong></td>
+                                    <td>@Html.DisplayFor(modelItem => item.TelefonoFijo)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.TelefonoMovil)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Correo)</td>
+                                    <td>@item.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a asp-action="Edit" asp-route-id="@item.IdContacto" class="btn btn-warning btn-sm" title="Editar">
+                                                <i class="fas fa-edit"></i> Editar
+                                            </a>
+                                            <a asp-action="Details" asp-route-id="@item.IdContacto" class="btn btn-info btn-sm" title="Detalles">
+                                                <i class="fas fa-eye"></i> Detalles
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.IdContacto" class="btn btn-danger btn-sm" title="Eliminar">
+                                                <i class="fas fa-trash"></i> Eliminar
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
